@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhagalpur Cab Service - Book Your Cab</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f4f6;margin:0;padding:20px}
+.container{max-width:520px;margin:auto;background:white;padding:24px;border-radius:16px;box-shadow:0 4px 18px #0002}
+h1{text-align:center;margin-top:0}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:9px;background:#25D366;color:white;font-size:18px;font-weight:bold}
+small{color:#666}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🚕 Bhagalpur Cab Service</h1>
+<p style="text-align:center">Book your cab easily on WhatsApp</p>
+
+<form id="bookingForm">
+<label>Customer Name</label>
+<input id="name" required>
+
+<label>Mobile Number</label>
+<input id="mobile" type="tel" required>
+
+<label>Pickup Location</label>
+<input id="pickup" placeholder="Enter pickup location" required>
+
+<label>Pickup Date</label>
+<input id="pickupDate" type="date" required>
+
+<label>Pickup Time</label>
+<input id="pickupTime" type="time" required>
+
+<label>Drop Location</label>
+<input id="drop" placeholder="Enter drop location" required>
+
+<label>Drop Date</label>
+<input id="dropDate" type="date" required>
+
+<label>Drop Time</label>
+<input id="dropTime" type="time" required>
+
+<label>Number of Passengers</label>
+<input id="passengers" type="number" min="1" value="1" required>
+
+<label>Car Required</label>
+<select id="car">
+<option>SUV</option>
+<option>Sedan</option>
+<option>Hatchback</option>
+<option>Premium Hatchback</option>
+<option>MPV</option>
+<option>All Car</option>
+</select>
+
+<label>Extra Requirement</label>
+<textarea id="extra" rows="3" placeholder="Any special request"></textarea>
+
+<button type="submit">📲 BOOK NOW ON WHATSAPP</button>
+</form>
+</div>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value;
+ const msg =
+`🚕 *CAB BOOKING REQUEST*
+*Bhagalpur Cab Service*
+
+👤 Customer: ${v("name")}
+📱 Mobile: ${v("mobile")}
+
+📍 Pickup: ${v("pickup")}
+📅 Pickup Date: ${v("pickupDate")}
+🕐 Pickup Time: ${v("pickupTime")}
+
+📍 Drop: ${v("drop")}
+📅 Drop Date: ${v("dropDate")}
+🕐 Drop Time: ${v("dropTime")}
+
+👥 Passengers: ${v("passengers")}
+🚘 Car: ${v("car")}
+📝 Extra Requirement: ${v("extra") || "None"}
+
+Please confirm this booking.`;
+
+ window.location.href="https://wa.me/918130624668?text="+encodeURIComponent(msg);
+});
+</script>
+</body>
+</html>
